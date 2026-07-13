@@ -17,32 +17,43 @@
 
 CC      = gcc
 CFLAGS  = -Wall -Wextra -std=c99 -O2
-TARGET  = ravenloft_editor
+TARGET  = ravenloft_editor.exe
 
-SRCS = main.c models.c data_classes.c data_races.c data_rules.c \
-       io_objects.c io_save.c ui.c
+SRCS = main.c models.c data_classes.c data_races.c data_rules.c io_objects.c io_save.c ui.c
 
-OBJS = $(SRCS:.c=.o)
-
-# Detect Windows
-ifdef OS
-  # Windows (MinGW)
-  TARGET := $(TARGET).exe
-  RM = del /Q
-else
-  RM = rm -f
-endif
+OBJS = main.o models.o data_classes.o data_races.o data_rules.o io_objects.o io_save.o ui.o
 
 all: $(TARGET)
 
 $(TARGET): $(OBJS)
-	$(CC) $(CFLAGS) -o $@ $^
+	$(CC) $(CFLAGS) -o $(TARGET) $(OBJS)
 
-%.o: %.c
-	$(CC) $(CFLAGS) -c $<
+main.o: main.c constants.h models.h io_save.h ui.h
+	$(CC) $(CFLAGS) -c main.c
+
+models.o: models.c models.h constants.h
+	$(CC) $(CFLAGS) -c models.c
+
+data_classes.o: data_classes.c data_classes.h constants.h
+	$(CC) $(CFLAGS) -c data_classes.c
+
+data_races.o: data_races.c data_races.h constants.h
+	$(CC) $(CFLAGS) -c data_races.c
+
+data_rules.o: data_rules.c data_rules.h constants.h
+	$(CC) $(CFLAGS) -c data_rules.c
+
+aio_objects.o: io_objects.c io_objects.h models.h constants.h
+	$(CC) $(CFLAGS) -c io_objects.c
+
+io_save.o: io_save.c io_save.h models.h constants.h
+	$(CC) $(CFLAGS) -c io_save.c
+
+ui.o: ui.c ui.h models.h io_objects.h io_save.h data_rules.h constants.h
+	$(CC) $(CFLAGS) -c ui.c
 
 clean:
-	$(RM) $(OBJS) $(TARGET)
+	-del /Q $(OBJS) $(TARGET)
 
 # Header dependencies
 main.o:         main.c constants.h models.h io_save.h ui.h

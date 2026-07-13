@@ -85,8 +85,7 @@ static int find_game_directory(char *result, int result_size) {
             /* Check for at least one save slot */
             char slots[1][MAX_PATH_LEN];
             if (find_save_slots(cwd, slots, 1) > 0) {
-                strncpy(result, cwd, (size_t)(result_size - 1));
-                result[result_size - 1] = '\0';
+                snprintf(result, result_size, "%s", cwd);
                 return 0;
             }
         }
@@ -115,8 +114,7 @@ int main(int argc, char *argv[]) {
 
     if (argc > 1) {
         /* Explicit game path from command line */
-        strncpy(game_path, argv[1], sizeof(game_path) - 1);
-        game_path[sizeof(game_path) - 1] = '\0';
+        snprintf(game_path, sizeof(game_path), "%s", argv[1]);
     } else {
         /* Auto-detect */
         if (find_game_directory(game_path, sizeof(game_path)) != 0) {
@@ -136,7 +134,7 @@ int main(int argc, char *argv[]) {
     /* Initialize and run editor */
     EditorState state;
     memset(&state, 0, sizeof(state));
-    strncpy(state.game_path, game_path, sizeof(state.game_path) - 1);
+    snprintf(state.game_path, sizeof(state.game_path), "%s", game_path);
     item_db_init(&state.item_db);
     state.has_save_loaded = 0;
 

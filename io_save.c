@@ -221,8 +221,7 @@ int load_save(const char *save_dir, SaveGame *out) {
     fclose(f);
 
     /* Store file path */
-    strncpy(out->file_path, save_path, MAX_PATH_LEN - 1);
-    out->file_path[MAX_PATH_LEN - 1] = '\0';
+    snprintf(out->file_path, sizeof(out->file_path), "%s", save_path);
 
     /* Read header text */
     read_string(out->raw_data, HEADER_OFFSET, 16,
@@ -323,8 +322,7 @@ void write_name(SaveGame *save, Character *ch, const char *name) {
     memset(&save->raw_data[offset + copy_len], 0,
            (size_t)(RECORD_NAME_MAX_LENGTH - copy_len));
 
-    strncpy(ch->name, name, MAX_NAME_BUF - 1);
-    ch->name[MAX_NAME_BUF - 1] = '\0';
+    snprintf(ch->name, sizeof(ch->name), "%s", name);
     savegame_mark_modified(save);
 }
 
@@ -378,8 +376,7 @@ static int copy_file(const char *src, const char *dst) {
 int savegame_save_to_disk(SaveGame *sg, int backup) {
     if (backup) {
         char backup_path[MAX_PATH_LEN];
-        strncpy(backup_path, sg->file_path, sizeof(backup_path) - 1);
-        backup_path[sizeof(backup_path) - 1] = '\0';
+        snprintf(backup_path, sizeof(backup_path), "%s", sg->file_path);
 
         char *dot = strrchr(backup_path, '.');
         if (dot)
@@ -492,8 +489,7 @@ int find_save_slots(const char *game_dir, char slots[][MAX_PATH_LEN],
         if (stat(save_path, &st) != 0)
             continue;
 
-        strncpy(slots[count], fullpath, MAX_PATH_LEN - 1);
-        slots[count][MAX_PATH_LEN - 1] = '\0';
+        snprintf(slots[count], MAX_PATH_LEN, "%s", fullpath);
         count++;
     }
 

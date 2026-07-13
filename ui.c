@@ -52,7 +52,7 @@ static void prompt_string(const char *prompt, char *buf, int bufsize,
     fflush(stdout);
     read_line(buf, bufsize);
     if (buf[0] == '\0')
-        strncpy(buf, default_val, (size_t)(bufsize - 1));
+        snprintf(buf, bufsize, "%s", default_val);
     buf[bufsize - 1] = '\0';
 }
 

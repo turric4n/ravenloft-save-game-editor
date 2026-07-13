@@ -140,7 +140,7 @@ void character_class_display(const Character *c, char *buf, size_t buflen) {
     }
 
     if (first)
-        strncpy(buf, "None", buflen - 1);
+        snprintf(buf, buflen, "%s", "None");
     buf[buflen - 1] = '\0';
 }
 
@@ -293,8 +293,7 @@ void format_commas(uint32_t val, char *buf, size_t bufsize) {
     int len = snprintf(tmp, sizeof(tmp), "%u", val);
 
     if (len <= 3 || (size_t)len >= bufsize) {
-        strncpy(buf, tmp, bufsize - 1);
-        buf[bufsize - 1] = '\0';
+        snprintf(buf, bufsize, "%s", tmp);
         return;
     }
 

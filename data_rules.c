@@ -3,6 +3,7 @@
  * AD&D 2nd Edition game rules - THAC0, XP tables, Strength bonuses.
  */
 
+#include <stddef.h>
 #include "data_rules.h"
 #include "constants.h"
 
